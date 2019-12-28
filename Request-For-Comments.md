@@ -24,3 +24,5 @@ Propagate boolean from `PersonasRepository::delete` and subsequently decide inva
         personasRepository.delete(personaIndex);
     }
 ```
+## Architecture
+These are code changes of architectural nature and mostly related to Javacard systems.  
