@@ -114,6 +114,19 @@ The mirror class is then installed at simulation time by:
           AuthApplet.params.getArray(),
           AuthApplet.params.getOffset(),
           AuthApplet.params.getLength());
+      
+      AuthApplet.SELECT();
+      
+      AuthApplet.INITIALIZE_UPDATE();
+      AuthApplet.EXTERNAL_AUTHENTICATE(0x03); // 00000011
+      short newListenerIndex = AuthApplet.AL(listener);
+      short newPersonaIndex = AuthApplet.AP();
+      AuthApplet.DL(listener);
+      AuthApplet.DP((byte)newPersonaIndex);
+
+      AuthApplet.INITIALIZE_UPDATE();
+      AuthApplet.EXTERNAL_AUTHENTICATE(0x01); // 00000001
+
 ```
 The mirror class intercepts the `install` and `select` system calls and then thereafter subsequent calls  goes into the applet. The `processSecurity` calls in `IdpassApplet` is routed externally to the mock implementation of a `SecureChannel` interface. 
 
