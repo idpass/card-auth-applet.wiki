@@ -26,3 +26,84 @@ Propagate boolean from `PersonasRepository::delete` and subsequently decide inva
 ```
 ## Architecture
 These are code changes of architectural nature and mostly related to Javacard systems.  
+### 00001:Applet Constructor
+The `AuthApplet.java` should instead have the below constructor:
+```java
+    protected AuthApplet(byte[] bArray, short bOffset, byte bLength) {
+        byte lengthAID = bArray[bOffset];
+        short offsetAID = (short) (bOffset + 1);
+        short offset = bOffset;
+        offset += (bArray[offset]); // skip aid
+        offset++;
+        offset += (bArray[offset]); // skip privileges
+        offset++;
+
+        // default params
+        short personaInitCount = 1;
+        byte verifierType = VerifierBuilder.FINGERPRINT;
+        byte secret = DEFAULT_SECRET;
+
+        // read params
+        short lengthIn = bArray[offset];
+        if (lengthIn != 0) {
+            if (lengthIn < LENGTH_INSTALL_PARAMS) {
+                ISOException.throwIt(ISO7816.SW_WRONG_DATA);
+            }
+
+            if (1 <= lengthIn) {
+                // param 1 - not mandatory
+                verifierType = bArray[(short) (offset + 1)];
+            }
+
+            if (2 <= lengthIn) {
+                // param 2 - not mandatory
+                personaInitCount = Util.makeShort(Utils.BYTE_00, bArray[(short) (offset + 2)]);
+            }
+            if (3 <= lengthIn) {
+                // param 3 - not mandatory
+                secret = bArray[(short) (offset + 3)];
+            }
+        }    
+        
+        personasRepository = PersonasRepository.create(personaInitCount);
+        this.verifierType = verifierType;
+        this.secret = secret;
+        this.listeners = new AID[0]; 
+        
+        register(bArray, offsetAID, lengthAID);
+    }
+```
+The above proposed constructor is then invoked by the Javacard static `install` method below:
+```java
+    public static void install(byte[] bArray, short bOffset, byte bLength) {
+        new AuthApplet(bArray, bOffset, bLength);
+    }
+```
+The main intention is to allow an external mirror class during `jcardsim` simulation. This mirror class looked like below:
+```java
+package org.idpass.fromstatus.applet;
+
+public final class AuthApplet extends org.idpass.auth.AuthApplet
+{
+    @Override public final boolean select()
+    {
+        // Override and mocked during jcardsim simulation
+        // TODO: Implement the methods of the SecureChannel interface
+        secureChannel = new SecureChannel(); // GPSystem.getSecureChannel();
+        return true;
+    }
+
+    public static void install(byte[] bArray, short bOffset, byte bLength)
+    {
+        new AuthApplet(bArray, bOffset, bLength);
+    }
+
+    private AuthApplet(byte[] bArray, short bOffset, byte bLength)
+    {
+        super(bArray, bOffset, bLength);
+    }
+}
+```
+The final effect is the plugging of an externally provided `SecureChannel` implementation. The `jcardsim` freeware simulator does not currently support `GPSystem.getSecureChannel()`. 
+
+While these changes on the surface are in Java, but these changes are changes in the Javacard applet. Hence, it must pass careful examination to avoid side-effects. 
