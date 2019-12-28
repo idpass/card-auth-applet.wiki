@@ -1,0 +1,24 @@
+# Response APDU 
+These are code changes that changes the response APDU. 
+### **processDeletePersona**
+Propagate boolean from `PersonasRepository::delete` and subsequently decide invariant of:
+```java   
+    private void processDeletePersona() {
+        if (!(isCheckC_MAC() || isCheckC_DECRYPTION())) {
+            ISOException.throwIt(ISO7816.SW_SECURITY_STATUS_NOT_SATISFIED);
+        }   
+        
+        if (!(p1 == P1_DELETE_PERSONA)) {
+            ISOException.throwIt(ISO7816.SW_WRONG_P1P2);
+        }
+
+        short personaIndex = Util.makeShort(Utils.BYTE_00, p2);
+    
+        if (!isPersonaExists(personaIndex)) {
+            ISOException.throwIt(ISO7816.SW_WRONG_P1P2);
+        }
+    
+        doBeforeDeletePersona(personaIndex);
+        personasRepository.delete(personaIndex);
+    }
+```
