@@ -1,4 +1,4 @@
-# Response APDU 
+## Response APDU 
 These are code changes that changes the response APDU. 
 ### 00001:processDeletePersona
 Propagate boolean from `PersonasRepository::delete` and subsequently decide invariant of:
