@@ -1,7 +1,7 @@
 # Description
 These are casual observations only, and noted here as informational. 
 ## Security
-### SIOAuthListener
+### 00001
 The listener applet also receives the notifier `AID` in addition to the `byte` parameter shared secret. At present, only the `byte` parameter is used to verify validity of notification. We can also use the notifier's AID as additional check in certain cases. 
 ```java
     public Shareable getShareableInterfaceObject(AID clientAID, byte parameter) {
