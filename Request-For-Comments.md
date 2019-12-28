@@ -3,7 +3,7 @@ These are perceived code changes and technical discussions.
 ## Response APDU 
 These are code changes that changes the response APDU. 
 ### 00001:processDeletePersona
-Propagate boolean from `PersonasRepository::delete` and subsequently decide invariant of:
+Propagate boolean from `PersonasRepository::delete` and subsequently decide invariant of the below method:
 ```java   
     private void processDeletePersona() {
         if (!(isCheckC_MAC() || isCheckC_DECRYPTION())) {
