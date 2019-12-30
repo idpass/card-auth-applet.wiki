@@ -145,4 +145,6 @@ public class AuthApplet extends IdpassApplet {
 }
 ```
 
-Similar constructor adjustments should also be made to: `SamApplet.java` and `DatastorageApplet.java`. We can keep our applet's existing constructor as-is, so as not to disrupt any Javacard related best practices and the above constructor additions should only cater for `jcardsim` simulation.
+Similar constructor adjustments should also be made to: `SamApplet.java` and `DatastorageApplet.java`. 
+
+We can keep our applet's existing constructor as-is, so as not to disrupt any Javacard related best practices and the above constructor additions should only cater for `jcardsim` simulation.
