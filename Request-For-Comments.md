@@ -130,6 +130,6 @@ The mirror class is then installed at simulation time by:
       AuthApplet.EXTERNAL_AUTHENTICATE(0x01); // 00000001
 
 ```
-The mirror class intercepts the `install` and `select` system calls and then thereafter subsequent calls  goes into the applet. The `processSecurity` calls in `IdpassApplet` is routed externally to the mock implementation of a `SecureChannel` interface. 
+The mirror class intercepts the `install` and `select` system calls and then thereafter subsequent calls  goes into the applet. The `processSecurity` calls in `IdpassApplet` is routed externally to the mock implementation of a `SecureChannel` interface. This routing is made possible because the mirror class is now the applet class object that is installed into `jcardsim`. Therefore, this mirror class is able to intercept the `select` call which allows us to mocked the instantiation of a `secureChannel` variable of the applet. 
 
 While these changes on the surface are in Java, but these changes are changes in the Javacard applet. Hence, it must pass careful examination to avoid side-effects. 
