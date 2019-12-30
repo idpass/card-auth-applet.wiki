@@ -134,7 +134,7 @@ The mirror class intercepts the `install` and `select` system calls and then the
 
 While these changes on the surface are in Java, but these changes are changes in the Javacard applet. Hence, it must pass careful examination to avoid side-effects. 
 
-The most critical piece of change is that our applet must now call the `register` method inside it's constructor:
+Along this `jcardsim` flow, our applet must now call the `register` method inside it's constructor:
 
 ```java
 public class AuthApplet extends IdpassApplet {
@@ -145,4 +145,4 @@ public class AuthApplet extends IdpassApplet {
 }
 ```
 
-Similar constructor adjustments should also be made to: `SamApplet.java` and `DatastorageApplet.java`. 
+Similar constructor adjustments should also be made to: `SamApplet.java` and `DatastorageApplet.java`. We can keep our applet's existing constructor as-is, so as not to disrupt any Javacard related best practices and the above constructor additions should only cater for `jcardsim` simulation.
