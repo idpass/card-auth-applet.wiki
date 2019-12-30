@@ -134,4 +134,15 @@ The mirror class intercepts the `install` and `select` system calls and then the
 
 While these changes on the surface are in Java, but these changes are changes in the Javacard applet. Hence, it must pass careful examination to avoid side-effects. 
 
+The most critical piece of change is that our applet must now call the `register` method inside it's constructor:
+
+```java
+public class AuthApplet extends IdpassApplet {
+    protected AuthApplet(byte[] bArray, short bOffset, byte bLength) {
+        // ...
+        register(bArray, offsetAID, lengthAID);       
+    }
+}
+```
+
 Similar constructor adjustments should also be made to: `SamApplet.java` and `DatastorageApplet.java`. 
