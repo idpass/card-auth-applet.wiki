@@ -27,7 +27,7 @@ Propagate boolean from `PersonasRepository::delete` and subsequently decide inva
 ## Architecture
 These are code changes of architectural nature and mostly related to Javacard systems.  
 ### 00001:Applet Constructor
-The `AuthApplet.java` should instead have the below constructor:
+The `AuthApplet.java` needs the below constructor:
 ```java
     protected AuthApplet(byte[] bArray, short bOffset, byte bLength) {
         byte lengthAID = bArray[bOffset];
@@ -73,6 +73,8 @@ The `AuthApplet.java` should instead have the below constructor:
         register(bArray, offsetAID, lengthAID);
     }
 ```
+Either it should be added as a new constructor and keep the rest as-is, or do minor subsequent adjustments to avoid redundancy and fit the new constructor. 
+
 The above proposed constructor is then invoked by the Javacard static `install` method below:
 ```java
     public static void install(byte[] bArray, short bOffset, byte bLength) {
