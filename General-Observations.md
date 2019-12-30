@@ -21,3 +21,6 @@ Furthermore, return value of a notification call is never used.
         }
     }
 ```
+
+### 00002
+I notice that the `verifierType` value gets fixed into `AuthApplet` during installation, after which there is no more way to add a different type of verifier. We add more verifier data, but it is constrained to the single verifier type that got setup during install of `AuthApplet`. 
