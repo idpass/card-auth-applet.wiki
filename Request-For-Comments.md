@@ -106,7 +106,7 @@ public final class AuthApplet extends org.idpass.auth.AuthApplet
     }
 }
 ```
-The final effect is the plugging of an externally provided `SecureChannel` implementation. The `jcardsim` freeware simulator does not currently support `GPSystem.getSecureChannel()`. 
+The final effect is the plugging of an externally provided `SecureChannel` implementation. The `jcardsim` freeware simulator does not currently support `GPSystem.getSecureChannel()` so the use of the mirror class circumvents this freeware limitation for a more cohesive design.
 
 The mirror class is then installed at simulation time by:
 ```java
