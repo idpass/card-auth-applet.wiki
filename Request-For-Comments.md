@@ -132,7 +132,7 @@ The mirror class is then installed at simulation time by:
     AuthApplet.AVP((byte)index0, verifierData);
     int scoreIndex = AuthApplet.AUP(verifierData);
 ```
-General principle of API design uses static class in order to scope the verbs where it belongs. As much as possible, no unnecessary object instantiation. 
+~~General principle of API design uses static class~~ in order to scope the verbs where it belongs. As much as possible, no unnecessary object instantiation. 
 
 The mirror class intercepts the `install` and `select` system calls and then thereafter subsequent calls  goes into the applet. The `processSecurity` calls in `IdpassApplet` is routed externally to the mock implementation of a `SecureChannel` interface. This routing is made possible because the mirror class is now the applet class object that is installed into `jcardsim`. Therefore, this mirror class is able to intercept the `select` call which allows us to mocked the instantiation of a `secureChannel` variable of the applet. 
 
