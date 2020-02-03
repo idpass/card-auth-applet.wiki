@@ -152,3 +152,11 @@ public class AuthApplet extends IdpassApplet {
 Similar constructor adjustments should also be made to: `SamApplet.java` and `DatastorageApplet.java`. 
 
 We can keep our applet's existing constructor as-is, so as not to disrupt any Javacard related best practices and the above constructor additions should only cater for `jcardsim` simulation.
+
+### 00002:Security State Symmetry
+
+It seems that the model of the present design has uncovered certain insights of the physical card. I tested in jcop shell to prove the need of keeping the initialization vector synchronized https://asciinema.org/a/MNhZXzd7UKU5NMSudBjjH93Mj 
+
+Therefore, wither needed or not, there is a need to place this statement `short lc = setIncomingAndReceiveUnwrap();` in order to keep the initialization vector synchronized between card and offcard. 
+
+For example, in `AuthApplet.java` in method `processDeletePersona` we need to place that statement. Otherwise, the `IV` will get out-of-sync and will cause very hard to debug unusual behaviors. 
